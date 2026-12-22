@@ -351,11 +351,27 @@ const PORTFOLIO_DATA = {
   });
 
   // Panorama Parallax & Active Tab Sync
+  const pivotTabs = [...document.querySelectorAll('.pivot-tab')];
+  const pivotLeftPad = () => parseFloat(getComputedStyle(pivotStrip).paddingLeft) || 24;
+
   function updateParallax() {
     const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
     const ratio = viewport.scrollLeft / maxScroll;
     panoTitle.style.transform = `translateX(${-ratio * 160}px)`;
     backdrop.style.transform = `translateX(${-ratio * 90}px)`;
+
+    // Interpolate upper Pivot strip scroll smoothly with horizontal swipe
+    const pad = pivotLeftPad();
+    let lowerIdx = 0;
+    for (let i = 0; i < panes.length - 1; i++) {
+      if (viewport.scrollLeft >= panes[i].offsetLeft) lowerIdx = i;
+    }
+    const upperIdx = Math.min(panes.length - 1, lowerIdx + 1);
+    const span = Math.max(1, panes[upperIdx].offsetLeft - panes[lowerIdx].offsetLeft);
+    const frac = Math.min(1, Math.max(0, (viewport.scrollLeft - panes[lowerIdx].offsetLeft) / span));
+    const tabFrom = (pivotTabs[lowerIdx]?.offsetLeft || pad) - pad;
+    const tabTo = (pivotTabs[upperIdx]?.offsetLeft || pad) - pad;
+    pivotStrip.scrollLeft = tabFrom + (tabTo - tabFrom) * frac;
 
     let activeIdx = 0;
     let bestDist = Infinity;
@@ -367,7 +383,7 @@ const PORTFOLIO_DATA = {
       }
     });
 
-    document.querySelectorAll('.pivot-tab').forEach((tab, idx) => {
+    pivotTabs.forEach((tab, idx) => {
       tab.classList.toggle('active', idx === activeIdx);
     });
     const activeKey = panes[activeIdx]?.dataset.key;
