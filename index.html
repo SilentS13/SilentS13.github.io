@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>portfolio — metro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="backdrop" aria-hidden="true"></div>
+
+  <div id="shell" class="mode-panorama">
+    <!-- Oversized Panorama / Pivot Header -->
+    <header id="pano-header">
+      <div id="pano-title-track">
+        <h1 id="pano-title">portfolio</h1>
+      </div>
+      <nav id="pivot-strip" aria-label="Portfolio sections"></nav>
+    </header>
+
+    <!-- Horizontal Panorama / Mobile Pivot Viewport -->
+    <main id="viewport" tabindex="0">
+      <div id="track">
+        <!-- Section 1: Start / Live Tiles -->
+        <section class="pane" data-key="start" aria-label="start">
+          <h2 class="pane-title">start</h2>
+          <div id="tiles-grid" class="tiles-grid"></div>
+        </section>
+
+        <!-- Section 2: Projects -->
+        <section class="pane" data-key="projects" aria-label="projects">
+          <h2 class="pane-title">projects</h2>
+          <div id="projects-list" class="metro-list"></div>
+        </section>
+
+        <!-- Section 3: Case Studies (In-Detailed Projects) -->
+        <section class="pane" data-key="case studies" aria-label="case studies">
+          <h2 class="pane-title">case studies</h2>
+          <div id="case-studies-list" class="case-studies-list"></div>
+        </section>
+
+        <!-- Section 3: Skills -->
+        <section class="pane" data-key="skills" aria-label="skills">
+          <h2 class="pane-title">skills</h2>
+          <div id="skills-groups" class="skills-groups"></div>
+        </section>
+
+        <!-- Section 4: About -->
+        <section class="pane" data-key="about" aria-label="about">
+          <h2 class="pane-title">about</h2>
+          <div id="about-body" class="about-body"></div>
+        </section>
+
+        <!-- Section 5: Contact -->
+        <section class="pane" data-key="contact" aria-label="contact">
+          <h2 class="pane-title">contact</h2>
+          <div id="contact-list" class="metro-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Windows Phone / Zune AppBar -->
+    <footer id="appbar" aria-label="Quick actions">
+      <button class="appbar-btn" data-nav="start" aria-label="Start" title="Start">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M28 28H47V47H28ZM53 28H72V47H53ZM28 53H47V72H28ZM53 53H72V72H53Z" class="fill"/></svg>
+        <span>start</span>
+      </button>
+      <button class="appbar-btn" data-nav="projects" aria-label="Projects" title="Projects">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M35 28L72 50L35 72Z" class="fill"/></svg>
+        <span>projects</span>
+      </button>
+      <button class="appbar-btn" data-nav="contact" aria-label="Contact" title="Contact">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M24 34H76V66H24ZM26 36L50 53L74 36"/></svg>
+        <span>contact</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Project Detail Overlay -->
+  <div id="detail-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="detail-inner">
+      <button id="detail-back" class="back-ring" aria-label="Back">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M46 22L17 50L46 78L55 69L41 56H83V44H41L55 31Z" class="fill"/></svg>
+      </button>
+      <div class="detail-kicker" id="detail-kicker">PROJECT</div>
+      <h2 id="detail-title" class="detail-title"></h2>
+      <p id="detail-summary" class="detail-summary"></p>
+      <div id="detail-tags" class="detail-tags"></div>
+      <div id="detail-links" class="detail-links"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
